@@ -1,0 +1,807 @@
+/* ==========================================================================
+   Design tokens — manga style
+   Thick ink outlines, hard shadows, halftone dots and speed lines.
+   ========================================================================== */
+
+:root {
+    color-scheme: light dark;
+
+    --color-primary: #de2459;
+    --color-primary-hover: #bd1949;
+    --color-primary-dark: #7a1238;
+    --color-primary-light: #fbe4ec;
+    --color-on-primary: #fff;
+
+    --ink: #141214;
+    --paper: #fffdf8;
+    --color-bg: #f7f3ea;
+    --color-text: #141214;
+    --color-text-muted: #4a4448;
+    --tone: rgba(20, 18, 20, 0.09);
+    --speed-lines: rgba(20, 18, 20, 0.09);
+
+    --footer-bg: #141214;
+    --footer-text: #e9e3e6;
+    --footer-link: #ff8fb0;
+
+    --line: 3px solid var(--ink);
+    --shadow: 6px 6px 0 var(--ink);
+    --shadow-hover: 9px 9px 0 var(--ink);
+    --radius: 6px;
+    --container: 1100px;
+
+    --font-main: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-primary-dark: #ff8fb0;
+        --color-primary-light: #3a1a25;
+
+        --ink: #f3eef1;
+        --paper: #1c191b;
+        --color-bg: #121012;
+        --color-text: #f3eef1;
+        --color-text-muted: #c2b9be;
+        --tone: rgba(255, 255, 255, 0.06);
+        --speed-lines: rgba(255, 255, 255, 0.07);
+
+        --footer-bg: #0a090a;
+        --footer-text: #c2b9be;
+    }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    font-family: var(--font-main);
+    line-height: 1.6;
+    color: var(--color-text);
+    /* Halftone screentone, drawn with CSS: no image to download */
+    background:
+        radial-gradient(var(--tone) 1.2px, transparent 1.6px) 0 0 / 16px 16px,
+        var(--color-bg);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: var(--color-primary-dark);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    border: var(--line);
+    border-radius: var(--radius);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* ==========================================================================
+   Header & navigation
+   ========================================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: var(--line);
+    background-color: var(--paper);
+}
+
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+}
+
+.brand {
+    color: var(--color-text);
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.brand span {
+    color: var(--color-primary);
+}
+
+.site-header nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-header nav a {
+    display: block;
+    padding: 0.35rem 0.8rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.site-header nav a:hover {
+    border-color: var(--ink);
+    background-color: var(--paper);
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: translate(-1px, -1px);
+}
+
+.site-header nav a[aria-current="page"] {
+    border-color: var(--ink);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* ==========================================================================
+   Layout & headings
+   ========================================================================== */
+
+.page {
+    flex: 1;
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4.5rem;
+}
+
+.page-header {
+    max-width: 46rem;
+    margin-bottom: 2.75rem;
+}
+
+.page-header h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.page-header p {
+    margin: 0 0 0.75rem;
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+}
+
+/* Small tilted label, like a sticker on a manga cover */
+.eyebrow,
+.page-header .eyebrow {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: 0.15rem 0.65rem;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: rotate(-2deg);
+}
+
+.page-header-with-photo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.page-header-with-photo h1 {
+    margin: 0;
+}
+
+.profile-photo {
+    width: 8rem;
+    height: 8rem;
+    border: 4px solid var(--ink);
+    border-radius: var(--radius);
+    object-fit: cover;
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: rotate(-3deg);
+}
+
+.section {
+    margin-top: 4.5rem;
+}
+
+/* Black title box, like a manga chapter title */
+.section-title {
+    display: inline-block;
+    margin: 0 0 2rem;
+    padding: 0.35rem 1.1rem;
+    background-color: var(--ink);
+    color: var(--paper);
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+    transform: skewX(-8deg);
+}
+
+/* ==========================================================================
+   Hero (home) — a big manga panel with speed lines
+   ========================================================================== */
+
+.hero {
+    --focus-x: 80%;
+    --focus-y: 50%;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem 3.5rem;
+    overflow: hidden;
+    padding: 3rem;
+    border: 4px solid var(--ink);
+    border-radius: var(--radius);
+    background-color: var(--paper);
+    box-shadow: 8px 8px 0 var(--ink);
+}
+
+/* Radiating speed lines (集中線) focused on the photo */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        from 0deg at var(--focus-x) var(--focus-y),
+        var(--speed-lines) 0deg 1.5deg,
+        transparent 1.5deg 7deg
+    );
+    -webkit-mask-image: radial-gradient(circle at var(--focus-x) var(--focus-y), transparent 18%, #000 60%);
+    mask-image: radial-gradient(circle at var(--focus-x) var(--focus-y), transparent 18%, #000 60%);
+    pointer-events: none;
+}
+
+.hero > * {
+    position: relative;
+}
+
+.hero-text {
+    max-width: 44rem;
+}
+
+.hero h1 {
+    margin: 1.5rem 0 1rem;
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    color: var(--color-primary);
+    text-shadow: 3px 3px 0 var(--ink);
+}
+
+.hero-role {
+    max-width: 38rem;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+
+.hero-photo {
+    order: 2;
+    width: clamp(14rem, 25vw, 18rem);
+    aspect-ratio: 1;
+    border: 4px solid var(--ink);
+    border-radius: var(--radius);
+    object-fit: cover;
+    box-shadow: 8px 8px 0 var(--color-primary), 8px 8px 0 3px var(--ink);
+    transform: rotate(3deg);
+}
+
+/* Speech bubble */
+.availability {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 0.5rem;
+    padding: 0.55rem 1.1rem;
+    border: var(--line);
+    border-radius: 1.5rem;
+    background-color: var(--paper);
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.availability::before {
+    content: "";
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.6rem;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background-color: #1f9d55;
+    vertical-align: 0.02em;
+}
+
+/* Bubble tail */
+.availability::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 2.25rem;
+    width: 16px;
+    height: 16px;
+    border-right: var(--line);
+    border-bottom: var(--line);
+    background-color: var(--paper);
+    transform: rotate(45deg) skew(12deg, 12deg);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0 0;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.button-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.3rem;
+    border: var(--line);
+    border-radius: var(--radius);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.button-link:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: translate(-2px, -2px);
+}
+
+.button-link:active {
+    box-shadow: 0 0 0 var(--ink);
+    transform: translate(4px, 4px);
+}
+
+.button-link-secondary {
+    background-color: var(--paper);
+    color: var(--color-text);
+}
+
+.button-link-secondary:hover {
+    background-color: var(--color-primary-light);
+}
+
+/* ==========================================================================
+   Tags
+   ========================================================================== */
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag-list li {
+    padding: 0.15rem 0.6rem;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background-color: var(--paper);
+    color: var(--color-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Cards — manga panels
+   ========================================================================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 2rem;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: var(--line);
+    border-radius: var(--radius);
+    background-color: var(--paper);
+    box-shadow: var(--shadow);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translate(-3px, -3px);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: var(--line);
+}
+
+/* For square logos: show the whole image instead of cropping it */
+.card-image-contain {
+    object-fit: contain;
+    background-color: #fdf6ee;
+}
+
+/* Pink screentone with an outlined title */
+.card-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background:
+        radial-gradient(var(--color-primary) 1.6px, transparent 2.2px) 0 0 / 11px 11px,
+        var(--color-primary-light);
+    color: var(--ink);
+    font-size: 1.7rem;
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow:
+        3px 0 0 var(--paper), -3px 0 0 var(--paper),
+        0 3px 0 var(--paper), 0 -3px 0 var(--paper),
+        2px 2px 0 var(--paper), -2px -2px 0 var(--paper),
+        2px -2px 0 var(--paper), -2px 2px 0 var(--paper);
+}
+
+.card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.card-body h2,
+.card-body h3 {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1.35rem;
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.card-body p {
+    margin: 0 0 1rem;
+    color: var(--color-text-muted);
+}
+
+.card-body strong {
+    color: var(--color-text);
+}
+
+.card-body .chapter {
+    margin: 0;
+    color: var(--color-primary-dark);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.card-body .card-label {
+    margin: auto 0 0.5rem;
+    padding-top: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.card-body .card-actions,
+.prose-card .card-actions {
+    margin: 1.5rem 0 0;
+}
+
+/* Link that makes the whole card clickable */
+.card-link {
+    margin-top: auto;
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.card-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.card-link::after {
+    content: " \2192" / "";
+}
+
+.card:has(.card-link:focus-visible) {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.card-link:focus-visible {
+    outline: none;
+}
+
+/* Project status badges */
+.card-body .status {
+    align-self: flex-start;
+    margin: 0 0 0.6rem;
+    padding: 0.1rem 0.6rem;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.status.status-ongoing {
+    background-color: #e5f3e8;
+    color: #205b35;
+}
+
+.status.status-course {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+}
+
+.status.status-planned {
+    background-color: #e8eef8;
+    color: #29466f;
+}
+
+.status.status-cancelled {
+    background-color: #ededed;
+    color: #3e3e3e;
+}
+
+@media (prefers-color-scheme: dark) {
+    .status.status-ongoing {
+        background-color: #173222;
+        color: #8fdcaa;
+    }
+
+    .status.status-planned {
+        background-color: #1b2840;
+        color: #a9c3ec;
+    }
+
+    .status.status-cancelled {
+        background-color: #2a2a2a;
+        color: #c4c4c4;
+    }
+}
+
+/* ==========================================================================
+   About & notice pages
+   ========================================================================== */
+
+.prose {
+    max-width: 48rem;
+}
+
+.prose-card {
+    margin: 0 0 1.75rem;
+    padding: 1.5rem 1.75rem;
+    border: var(--line);
+    border-radius: var(--radius);
+    background-color: var(--paper);
+    box-shadow: var(--shadow);
+}
+
+.prose-card h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.35rem;
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.prose-card p {
+    margin: 0 0 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.prose-card p:last-child {
+    margin-bottom: 0;
+}
+
+.prose-card-highlight {
+    background:
+        radial-gradient(var(--tone) 1.2px, transparent 1.6px) 0 0 / 10px 10px,
+        var(--color-primary-light);
+    box-shadow: 6px 6px 0 var(--color-primary), 6px 6px 0 3px var(--ink);
+}
+
+.prose-card-highlight p {
+    color: var(--color-text);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+    border-top: var(--line);
+    background-color: var(--footer-bg);
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    color: var(--footer-text);
+    font-size: 0.9rem;
+}
+
+.footer-inner p {
+    margin: 0;
+}
+
+.footer-inner a {
+    color: var(--footer-link);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Responsive & motion preferences
+   ========================================================================== */
+
+@media (max-width: 860px) {
+    .hero {
+        --focus-x: 50%;
+        --focus-y: 18%;
+
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+    }
+
+    .hero-photo {
+        order: 0;
+        width: 10rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        position: static;
+    }
+
+    .header-inner {
+        justify-content: center;
+        padding: 0.75rem 1rem;
+    }
+
+    .site-header nav ul {
+        justify-content: center;
+    }
+
+    .page {
+        padding: 2rem 1rem 3.5rem;
+    }
+
+    .hero {
+        padding: 1.75rem 1.25rem;
+        box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .prose-card {
+        padding: 1.25rem;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+    .card:hover,
+    .button-link:hover,
+    .button-link:active,
+    .site-header nav a:hover {
+        transform: none;
+    }
+}
